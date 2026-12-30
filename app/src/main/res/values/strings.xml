@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">BrewLog</string>
+    <string name="widget_stock_description">Muestra tu reserva de café activa y acceso directo a tu receta favorita.</string>
+    <string name="widget_title">☕ BrewLog</string>
+    <string name="widget_brand">labjc.es</string>
+    <string name="widget_stock_placeholder">Reserva: — g</string>
+    <string name="widget_stock_sub_placeholder">Abre BrewLog para sincronizar tu stock</string>
+    <string name="widget_favorite_placeholder">Favorita: —</string>
+    <string name="widget_btn_brew">▶ Preparar</string>
+    <string name="shortcut_brew_favorite_short">Preparar</string>
+    <string name="shortcut_brew_favorite_long">Preparar receta favorita</string>
+    <string name="shortcut_add_coffee_short">Añadir café</string>
+    <string name="shortcut_add_coffee_long">Añadir nuevo café</string>
+    <string name="shortcut_flavor_wheel_short">Rueda</string>
+    <string name="shortcut_flavor_wheel_long">Abrir rueda de sabores</string>
 </resources>

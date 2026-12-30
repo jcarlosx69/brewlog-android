@@ -8,6 +8,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import es.juancarlos.brewlog.core.database.AppDatabase
+import es.juancarlos.brewlog.core.database.DatabaseMigrations
 import es.juancarlos.brewlog.feature.brew.data.local.dao.BrewSessionDao
 import es.juancarlos.brewlog.feature.coffee.data.local.dao.CoffeeDao
 import es.juancarlos.brewlog.feature.recipe.data.local.dao.RecipeDao
@@ -45,7 +46,8 @@ object DatabaseModule {
             AppDatabase::class.java,
             "brewlog.db"
         )
-            .fallbackToDestructiveMigration()
+            .addMigrations(*DatabaseMigrations.ALL)
+            .fallbackToDestructiveMigrationOnDowngrade()
             .build()
     }
 

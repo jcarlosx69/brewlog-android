@@ -2,12 +2,10 @@ package es.juancarlos.brewlog.feature.recipe.data.local
 
 import es.juancarlos.brewlog.feature.recipe.data.local.entity.RecipeEntity
 import es.juancarlos.brewlog.feature.recipe.domain.model.Recipe
+import es.juancarlos.brewlog.feature.recipe.domain.model.deserializeCustomTimerSteps
+import es.juancarlos.brewlog.feature.recipe.domain.model.serializeCustomTimerSteps
 
-/**
- * Convierte una entidad de Room al modelo de dominio.
- * El ratio no se mapea desde la BD — se calcula en el modelo de dominio
- * a partir de dosageIn y dosageOut para garantizar consistencia.
- */
+/** Convierte una entidad Room [RecipeEntity] al modelo de dominio [Recipe]. */
 fun RecipeEntity.toDomain(): Recipe = Recipe(
     id = id,
     coffeeId = coffeeId,
@@ -19,14 +17,14 @@ fun RecipeEntity.toDomain(): Recipe = Recipe(
     targetTime = targetTime,
     bloomTime = bloomTime,
     notes = notes,
-    isFavorite = isFavorite
+    isFavorite = isFavorite,
+    grinder = grinder,
+    grindClicks = grindClicks,
+    basketType = basketType,
+    customTimerSteps = deserializeCustomTimerSteps(customTimerSteps)
 )
 
-/**
- * Convierte un modelo de dominio a entidad de Room.
- * Calculamos el ratio aquí para persistirlo y poder consultarlo
- * directamente desde SQL sin lógica en las queries.
- */
+/** Convierte un modelo de dominio [Recipe] a su entidad Room [RecipeEntity]. */
 fun Recipe.toEntity(): RecipeEntity = RecipeEntity(
     id = id,
     coffeeId = coffeeId,
@@ -39,5 +37,9 @@ fun Recipe.toEntity(): RecipeEntity = RecipeEntity(
     targetTime = targetTime,
     bloomTime = bloomTime,
     notes = notes,
-    isFavorite = isFavorite
+    isFavorite = isFavorite,
+    grinder = grinder,
+    grindClicks = grindClicks,
+    basketType = basketType,
+    customTimerSteps = serializeCustomTimerSteps(customTimerSteps)
 )

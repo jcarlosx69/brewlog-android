@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="brew_favorite"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/shortcut_brew_favorite_short"
+        android:shortcutLongLabel="@string/shortcut_brew_favorite_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="es.juancarlos.brewlog"
+            android:targetClass="es.juancarlos.brewlog.MainActivity">
+            <extra
+                android:name="shortcut_action"
+                android:value="brew_favorite" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="add_coffee"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/shortcut_add_coffee_short"
+        android:shortcutLongLabel="@string/shortcut_add_coffee_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="es.juancarlos.brewlog"
+            android:targetClass="es.juancarlos.brewlog.MainActivity">
+            <extra
+                android:name="shortcut_action"
+                android:value="add_coffee" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="flavor_wheel"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/shortcut_flavor_wheel_short"
+        android:shortcutLongLabel="@string/shortcut_flavor_wheel_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="es.juancarlos.brewlog"
+            android:targetClass="es.juancarlos.brewlog.MainActivity">
+            <extra
+                android:name="shortcut_action"
+                android:value="flavor_wheel" />
+        </intent>
+    </shortcut>
+
+</shortcuts>

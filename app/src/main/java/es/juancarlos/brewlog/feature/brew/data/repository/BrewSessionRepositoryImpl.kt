@@ -9,9 +9,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-/**
- * Implementación del repositorio de sesiones de brew.
- */
 class BrewSessionRepositoryImpl @Inject constructor(
     private val brewSessionDao: BrewSessionDao
 ) : BrewSessionRepository {

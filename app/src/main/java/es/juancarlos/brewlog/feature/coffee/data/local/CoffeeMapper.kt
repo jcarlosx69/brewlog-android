@@ -3,13 +3,8 @@ package es.juancarlos.brewlog.feature.coffee.data.local
 import es.juancarlos.brewlog.feature.coffee.data.local.entity.CoffeeEntity
 import es.juancarlos.brewlog.feature.coffee.domain.model.Coffee
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 
-/**
- * Convierte una entidad de Room al modelo de dominio.
- * Room guarda la fecha como Long (epoch millis), la convertimos a LocalDate.
- */
 fun CoffeeEntity.toDomain(): Coffee = Coffee(
     id = id,
     name = name,
@@ -17,19 +12,19 @@ fun CoffeeEntity.toDomain(): Coffee = Coffee(
     origin = origin,
     country = country,
     process = process,
+    format = format,
     roastDate = Instant.ofEpochMilli(roastDate)
         .atZone(ZoneId.systemDefault())
         .toLocalDate(),
     restDaysIdeal = restDaysIdeal,
     photoPath = photoPath,
     tasterNotes = tasterNotes,
-    isActive = isActive
+    isActive = isActive,
+    initialWeightGrams = initialWeightGrams,
+    remainingWeightGrams = remainingWeightGrams,
+    bagPriceEur = bagPriceEur
 )
 
-/**
- * Convierte un modelo de dominio a entidad de Room.
- * LocalDate se convierte a epoch millis para almacenarlo en SQLite.
- */
 fun Coffee.toEntity(): CoffeeEntity = CoffeeEntity(
     id = id,
     name = name,
@@ -37,6 +32,7 @@ fun Coffee.toEntity(): CoffeeEntity = CoffeeEntity(
     origin = origin,
     country = country,
     process = process,
+    format = format,
     roastDate = roastDate
         .atStartOfDay(ZoneId.systemDefault())
         .toInstant()
@@ -44,5 +40,8 @@ fun Coffee.toEntity(): CoffeeEntity = CoffeeEntity(
     restDaysIdeal = restDaysIdeal,
     photoPath = photoPath,
     tasterNotes = tasterNotes,
-    isActive = isActive
+    isActive = isActive,
+    initialWeightGrams = initialWeightGrams,
+    remainingWeightGrams = remainingWeightGrams,
+    bagPriceEur = bagPriceEur
 )

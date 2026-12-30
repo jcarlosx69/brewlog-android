@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.Flow
  */
 interface RecipeRepository {
 
+    /** Obtiene todas las recetas */
+    fun getAllRecipes(): Flow<List<Recipe>>
+
     /** Obtiene todas las recetas de un café concreto */
     fun getRecipesByCoffee(coffeeId: Long): Flow<List<Recipe>>
 

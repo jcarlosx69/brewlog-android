@@ -16,6 +16,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface RecipeDao {
 
+    @Query("SELECT * FROM recipes ORDER BY isFavorite DESC, id DESC")
+    fun getAllRecipes(): Flow<List<RecipeEntity>>
+
     /**
      * Obtiene todas las recetas de un café concreto.
      * Las favoritas aparecen primero, luego ordenadas por ID descendente (más recientes primero).
@@ -70,4 +73,8 @@ interface RecipeDao {
      */
     @Query("UPDATE recipes SET isFavorite = :isFavorite WHERE id = :id")
     suspend fun setFavorite(id: Long, isFavorite: Boolean)
+
+    /** Elimina todas las recetas (usado al restaurar copia de seguridad en modo Reemplazar). */
+    @Query("DELETE FROM recipes")
+    suspend fun deleteAll()
 }

@@ -23,7 +23,7 @@ import es.juancarlos.brewlog.feature.recipe.data.local.entity.RecipeEntity
         RecipeEntity::class,
         BrewSessionEntity::class
     ],
-    version = 1,
+    version = 8,
     exportSchema = true
 )
 @TypeConverters(Converters::class)

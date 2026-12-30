@@ -28,6 +28,7 @@ captures/
 
 # Kotlin
 *.class
+.kotlin/
 
 # Keystore (nunca subir claves al repo)
 *.jks

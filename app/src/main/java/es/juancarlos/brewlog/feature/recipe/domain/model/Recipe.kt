@@ -1,7 +1,11 @@
 package es.juancarlos.brewlog.feature.recipe.domain.model
 
+import java.util.Locale
+
 /**
- * Modelo de dominio de una receta.
+ * Modelo de dominio de una receta de café.
+ * Incluye parámetros de preparación, molinillo y, opcionalmente, una secuencia
+ * de tramos personalizados ([customTimerSteps]) de pausa y continuación.
  */
 data class Recipe(
     val id: Long = 0,
@@ -14,19 +18,41 @@ data class Recipe(
     val targetTime: Int,
     val bloomTime: Int? = null,
     val notes: String? = null,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val grinder: String? = null,
+    val grindClicks: String? = null,
+    val basketType: String? = null,
+    val customTimerSteps: List<CustomTimerStep> = emptyList()
 ) {
-    /**
-     * Ratio calculado automáticamente a partir de dosis entrada/salida.
-     * Un espresso típico tiene ratio 1:2 (dosageIn=18g, dosageOut=36g → ratio=2.0)
-     */
+    /** Ratio calculado a partir de dosis entrada/salida. */
     val ratio: Double
         get() = if (dosageIn > 0) dosageOut / dosageIn else 0.0
 
-    /**
-     * Representación legible del ratio para mostrar en la UI.
-     * Ejemplo: "1:2.1"
-     */
+    /** Representación legible del ratio (ej. "1:2.0" o "1:16.7"). */
     val ratioFormatted: String
-        get() = "1:${"%.1f".format(ratio)}"
+        get() = "1:${String.format(Locale.US, "%.1f", ratio)}"
+
+    /** Tiempo objetivo formateado en mm:ss o Xh Ym si supera la hora. */
+    val formattedTargetTime: String
+        get() = formatDurationSeconds(targetTime)
+
+    /** Indica si esta receta tiene fases personalizadas activas y aplicables al método. */
+    val hasCustomTimer: Boolean
+        get() = method.usesTimer && customTimerSteps.isNotEmpty()
+
+    /** Fases efectivas a mostrar y cronometrar: personalizadas si existen, o las del método. */
+    val effectiveStages: List<BrewStage>
+        get() = if (hasCustomTimer) customTimerSteps.toBrewStages() else method.stages
+}
+
+fun formatDurationSeconds(totalSeconds: Int): String {
+    val safe = totalSeconds.coerceAtLeast(0)
+    val hours = safe / 3600
+    val minutes = (safe % 3600) / 60
+    val seconds = safe % 60
+    return when {
+        hours > 0 -> "${hours}h ${minutes}m"
+        minutes > 0 -> String.format(Locale.US, "%d:%02d", minutes, seconds)
+        else -> "${seconds}s"
+    }
 }

@@ -17,6 +17,11 @@ class RecipeRepositoryImpl @Inject constructor(
     private val recipeDao: RecipeDao
 ) : RecipeRepository {
 
+    override fun getAllRecipes(): Flow<List<Recipe>> =
+        recipeDao.getAllRecipes().map { entities ->
+            entities.map { it.toDomain() }
+        }
+
     override fun getRecipesByCoffee(coffeeId: Long): Flow<List<Recipe>> =
         recipeDao.getRecipesByCoffee(coffeeId).map { entities ->
             entities.map { it.toDomain() }

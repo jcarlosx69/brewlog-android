@@ -75,4 +75,8 @@ interface BrewSessionDao {
      */
     @Query("DELETE FROM brew_sessions WHERE id = :id")
     suspend fun deleteSession(id: Long)
+
+    /** Elimina todas las sesiones (usado al restaurar copia de seguridad en modo Reemplazar). */
+    @Query("DELETE FROM brew_sessions")
+    suspend fun deleteAll()
 }

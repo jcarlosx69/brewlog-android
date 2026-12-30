@@ -1,21 +1,16 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Conservar nombres de enums serializados por Room TypeConverters y preferencias DataStore
+-keepclassmembers enum es.juancarlos.brewlog.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Conservar entidades Room, DAOs, migraciones y base de datos
+-keep class es.juancarlos.brewlog.core.database.** { *; }
+-keep class es.juancarlos.brewlog.feature.**.data.local.entity.** { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Conservar Workers de WorkManager, Widget de escritorio y EntryPoints de Hilt
+-keep class es.juancarlos.brewlog.core.notifications.** { *; }
+-keep class es.juancarlos.brewlog.core.widget.** { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Conservar nombre de archivo y números de línea para trazas legibles en release
+-keepattributes SourceFile,LineNumberTable

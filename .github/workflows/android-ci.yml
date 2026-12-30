@@ -1,0 +1,36 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configurar caché de Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Dar permisos de ejecución a gradlew
+        run: chmod +x ./gradlew
+
+      - name: Ejecutar tests unitarios JVM
+        run: ./gradlew testDebugUnitTest
+
+      - name: Ejecutar Android Lint (Debug)
+        run: ./gradlew lintDebug
+
+      - name: Compilar APK Debug y tests instrumentados
+        run: ./gradlew assembleDebug compileDebugAndroidTestKotlin

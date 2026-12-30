@@ -9,34 +9,19 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-/**
- * Implementación del repositorio de cafés.
- *
- * @Inject constructor permite a Hilt crear esta clase automáticamente
- * e inyectar el CoffeeDao que necesita.
- *
- * Esta clase es la única que conoce tanto el DAO (capa de datos)
- * como el mapper — actúa de puente entre Room y el dominio.
- */
 class CoffeeRepositoryImpl @Inject constructor(
     private val coffeeDao: CoffeeDao
 ) : CoffeeRepository {
 
-    /**
-     * Mapea cada lista de entidades que emite el Flow a modelos de dominio.
-     * Cada vez que cambia la BD, la UI recibe automáticamente la lista actualizada.
-     */
     override fun getAllActiveCoffees(): Flow<List<Coffee>> =
-        coffeeDao.getAllActiveCoffees().map { entities ->
-            entities.map { it.toDomain() }
-        }
+        coffeeDao.getAllActiveCoffees().map { entities -> entities.map { it.toDomain() } }
+
+    override fun getAllCoffees(): Flow<List<Coffee>> =
+        coffeeDao.getAllCoffees().map { entities -> entities.map { it.toDomain() } }
 
     override fun getCoffeeById(id: Long): Flow<Coffee?> =
         coffeeDao.getCoffeeById(id).map { it?.toDomain() }
 
-    /**
-     * Si el café tiene id=0 es nuevo (INSERT), si tiene id>0 es una actualización (UPDATE).
-     */
     override suspend fun saveCoffee(coffee: Coffee): Long {
         return if (coffee.id == 0L) {
             coffeeDao.insertCoffee(coffee.toEntity())
@@ -46,9 +31,15 @@ class CoffeeRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun deactivateCoffee(id: Long) =
-        coffeeDao.deactivateCoffee(id)
+    override suspend fun deactivateCoffee(id: Long) = coffeeDao.deactivateCoffee(id)
 
-    override suspend fun deleteCoffee(coffee: Coffee) =
-        coffeeDao.deleteCoffee(coffee.toEntity())
+    override suspend fun reactivateCoffee(id: Long) = coffeeDao.reactivateCoffee(id)
+
+    override suspend fun consumeCoffeeGrams(id: Long, grams: Double) =
+        coffeeDao.consumeCoffeeGrams(id, grams.coerceAtLeast(0.0))
+
+    override suspend fun refillCoffeeBag(id: Long, grams: Double) =
+        coffeeDao.refillCoffeeBag(id, grams.coerceAtLeast(0.0))
+
+    override suspend fun deleteCoffee(coffee: Coffee) = coffeeDao.deleteCoffee(coffee.toEntity())
 }
