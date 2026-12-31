@@ -60,7 +60,7 @@ interface CoffeeDao {
     @Query("UPDATE coffees SET remainingWeightGrams = MAX(0.0, remainingWeightGrams - :grams) WHERE id = :id")
     suspend fun consumeCoffeeGrams(id: Long, grams: Double)
 
-    @Query("UPDATE coffees SET remainingWeightGrams = remainingWeightGrams + :grams, initialWeightGrams = MAX(initialWeightGrams, remainingWeightGrams + :grams) WHERE id = :id")
+    @Query("UPDATE coffees SET remainingWeightGrams = remainingWeightGrams + :grams WHERE id = :id")
     suspend fun refillCoffeeBag(id: Long, grams: Double)
 
     /**

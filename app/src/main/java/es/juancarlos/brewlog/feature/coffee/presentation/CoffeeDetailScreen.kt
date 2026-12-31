@@ -296,7 +296,7 @@ fun CoffeeDetailScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Bolsa: ${coffee.remainingWeightGrams.toInt()} / ${coffee.initialWeightGrams.toInt()} g (~$cupsLeft tazas)",
+                                    text = "Bolsa: ${coffee.remainingWeightGrams.toInt()} g · bolsa de ${coffee.initialWeightGrams.toInt()} g (~$cupsLeft tazas)",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = FontWeight.Medium
                                 )
