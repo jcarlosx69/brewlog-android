@@ -143,6 +143,14 @@ object BackupSerializer {
             ?: throw IllegalArgumentException("El archivo no es un JSON de copia de seguridad válido")
 
         val version = (root["version"] as? Number)?.toInt() ?: 1
+
+        require(root["coffees"] is List<*>){
+            "El archivo no es una copia de seguridad de BrewLog"
+        }
+        require(version <= 1){
+            "La copia es de una versión más reciente de BrewLog"
+        }
+        
         val exportedAt = root["exportedAt"] as? String ?: ""
 
         val coffeesList = (root["coffees"] as? List<*>).orEmpty().mapNotNull { item ->

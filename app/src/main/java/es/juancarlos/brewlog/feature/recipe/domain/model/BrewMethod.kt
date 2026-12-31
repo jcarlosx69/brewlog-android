@@ -50,8 +50,8 @@ enum class BrewMethod(
         supportsBloom = false,
         usesBasket = true,
         usesTimer = true,
-        optimalRatioMin = 1.8,
-        optimalRatioMax = 2.5,
+        optimalRatioMin = 1.4,
+        optimalRatioMax = 3.2,
         recommendedRatioRange = "1:2.0 – 1:2.5 (Normale)",
         ratioPresets = listOf(
             RatioPreset("Ristretto 1:1.5", 1.5),

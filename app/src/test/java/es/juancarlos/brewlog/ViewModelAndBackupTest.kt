@@ -66,7 +66,7 @@ class ViewModelAndBackupTest {
 
     @Test
     fun methodSpecificExtractionEvaluationHandlesEspressoFilterAndTimerless() {
-        // Espresso: 24-32s optimal, ratio 1.8-2.6
+        // Espresso: 24-32s optimal, ratio 1.4-3.2
         assertEquals(ExtractionStatus.OPTIMAL, BrewMethod.ESPRESSO.evaluateExtraction(28, 2.1))
         assertEquals(ExtractionStatus.UNDER_EXTRACTED, BrewMethod.ESPRESSO.evaluateExtraction(19, 2.1))
         assertEquals(ExtractionStatus.OVER_EXTRACTED, BrewMethod.ESPRESSO.evaluateExtraction(36, 2.2))
@@ -79,6 +79,17 @@ class ViewModelAndBackupTest {
         // Timerless methods return null
         assertNull(BrewMethod.MOKA.evaluateExtraction(180, 10.0))
         assertNull(BrewMethod.COLD_BREW.evaluateExtraction(43200, 12.0))
+    }
+
+    @Test
+    fun espressoRatioPresetsAreOptimalWithinTimeWindow() {
+        BrewMethod.ESPRESSO.ratioPresets.forEach { preset ->
+            assertEquals(
+                preset.label,
+                ExtractionStatus.OPTIMAL,
+                BrewMethod.ESPRESSO.evaluateExtraction(28, preset.ratio)
+            )
+        }
     }
 
     @Test
