@@ -32,6 +32,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.ZoneId
+import java.util.TimeZone
 
 class DomainModelsAndMappersTest {
 
@@ -220,5 +222,36 @@ class DomainModelsAndMappersTest {
         assertTrue(profile.badges.first { it.id == "first_cup" }.unlocked)
         assertTrue(profile.badges.first { it.id == "precision_streak" }.unlocked)
         assertFalse(profile.badges.first { it.id == "fifty_shots" }.unlocked)
+    }
+
+    @Test
+    fun roastDateSurvivesTimeZoneChanges() {
+        val original = TimeZone.getDefault()
+        val roastDate = LocalDate.of(2026, 12, 1)
+        val coffee = Coffee(
+            name = "Huila",
+            roaster = "Hola",
+            origin = "Huila",
+            country = "Colombia",
+            process = ProcessType.WASHED,
+            roastDate = roastDate,
+            restDaysIdeal = 10
+        )
+        try {
+            TimeZone.setDefault(TimeZone.getTimeZone("Europe/Madrid"))
+            val saved = coffee.toEntity()
+            // Formato antiguo: medianoche de la Península
+            val legacy = saved.copy(
+                roastDate = roastDate.atStartOfDay(ZoneId.of("Europe/Madrid"))
+                    .toInstant()
+                    .toEpochMilli()
+            )
+
+            TimeZone.setDefault(TimeZone.getTimeZone("Atlantic/Canary"))
+            assertEquals(roastDate, saved.toDomain().roastDate)
+            assertEquals(roastDate, legacy.toDomain().roastDate)
+        } finally {
+            TimeZone.setDefault(original)
+        }
     }
 }

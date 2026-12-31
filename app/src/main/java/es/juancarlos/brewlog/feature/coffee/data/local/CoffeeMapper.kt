@@ -3,7 +3,8 @@ package es.juancarlos.brewlog.feature.coffee.data.local
 import es.juancarlos.brewlog.feature.coffee.data.local.entity.CoffeeEntity
 import es.juancarlos.brewlog.feature.coffee.domain.model.Coffee
 import java.time.Instant
-import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
 
 fun CoffeeEntity.toDomain(): Coffee = Coffee(
     id = id,
@@ -14,7 +15,8 @@ fun CoffeeEntity.toDomain(): Coffee = Coffee(
     process = process,
     format = format,
     roastDate = Instant.ofEpochMilli(roastDate)
-        .atZone(ZoneId.systemDefault())
+        .plus(12, ChronoUnit.HOURS)
+        .atZone(ZoneOffset.UTC)
         .toLocalDate(),
     restDaysIdeal = restDaysIdeal,
     photoPath = photoPath,
@@ -34,7 +36,7 @@ fun Coffee.toEntity(): CoffeeEntity = CoffeeEntity(
     process = process,
     format = format,
     roastDate = roastDate
-        .atStartOfDay(ZoneId.systemDefault())
+        .atStartOfDay(ZoneOffset.UTC)
         .toInstant()
         .toEpochMilli(),
     restDaysIdeal = restDaysIdeal,
